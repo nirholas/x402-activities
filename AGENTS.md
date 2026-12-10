@@ -4,22 +4,23 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-Tours and activities search via Amadeus - agents find bookable experiences by location, paid per query in USDC on Base or Solana via x402
+An Express and TypeScript server that sells tours and activities search to AI agents over x402. One paid route, `GET /search` ($0.003 in USDC on Solana or Base). It uses the Amadeus Tours and Activities API when `AMADEUS_CLIENT_ID` and `AMADEUS_CLIENT_SECRET` are set and deterministic fixtures (`source: "fixture"`) otherwise.
 
 - Homepage: https://nirholas.github.io/x402-activities/
 - Source: https://github.com/nirholas/x402-activities
-- Primary language: TypeScript
 - License: Apache License 2.0 (see the LICENSE file)
+- Runtime: Node.js `^22.20.0` or `>=24.5.0`
 
 ## Repository layout
 
-- `docs/`
-- `examples/`
-- `public/`
-- `src/`
-- `README.md`
-- `LICENSE`
-- `package.json`
+- `src/server.ts`: Express app, route table, `GET /` content negotiation, input validation.
+- `src/payments.ts`: dual-rail x402 paywall (builds the 402 `accepts` for Solana and Base, verifies and settles through one facilitator).
+- `src/service.ts`: Amadeus adapter and fixture generator.
+- `src/schemas.ts`: route schemas published in the 402 challenge, generated from `openapi.json`.
+- `public/`: files the app serves (`index.html`, `openapi.json`, `.well-known/x402`). `docs/` is the GitHub Pages site and is a different set of files.
+- `examples/`: agent client, curl walkthrough, MCP tool example.
+- `plugins/x402-activities/`: Claude Code plugin with an API usage skill.
+- `skill.md`, `openapi.json`, `llms.txt`, `llms-full.txt`: agent-facing descriptions.
 
 ## Setup
 
@@ -31,12 +32,18 @@ npm install
 
 | Task | Command |
 |---|---|
-| dev | `npm run dev` |
-| start | `npm start` |
+| dev server on :4021 | `npm run dev` |
 | build | `npm run build` |
+| run built server | `npm start` |
 | typecheck | `npm run typecheck` |
+| paid client example (Base Sepolia) | `PRIVATE_KEY=0x... npm run client` |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+There is no test suite in this repository. Run `npm run typecheck` before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+
+## Facts to keep true
+
+- The default facilitator `https://x402.org/facilitator` lists only `base-sepolia` and `solana-devnet` in its `/supported` response, while the default Solana network is mainnet `solana`. Do not document the Solana rail as settling on the defaults.
+- `llms-full.txt` is the README up to the `three.ws:growth` marker. Regenerate it when the README changes.
 
 ## Conventions
 

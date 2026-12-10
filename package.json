@@ -1,7 +1,7 @@
 {
   "name": "x402-activities",
   "version": "0.1.0",
-  "description": "Tours and activities search via Amadeus — agents find bookable experiences by location",
+  "description": "Self-hosted tours and activities search over the Amadeus API, paid per query in USDC on Solana or Base over x402. Fixture data when no Amadeus keys are set.",
   "license": "Apache-2.0",
   "author": "nirholas <nichxbt@gmail.com>",
   "type": "module",
@@ -17,19 +17,20 @@
   },
   "keywords": [
     "x402",
+    "http-402",
     "micropayments",
     "usdc",
     "solana",
     "base",
     "ai-agents",
     "agentic-commerce",
-    "http-402",
     "amadeus",
     "tours",
     "activities",
     "travel",
-    "experiences",
-    "bookable"
+    "express",
+    "typescript",
+    "claude-code-plugin"
   ],
   "scripts": {
     "dev": "tsx src/server.ts",

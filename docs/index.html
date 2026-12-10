@@ -3,8 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x402-activities — pay-per-query tours &amp; activities search for AI agents</title>
-<meta name="description" content="Tours and activities search via Amadeus — agents find bookable experiences by location Paid per request in USDC on Base or Solana via x402.">
+<title>x402-activities: pay-per-query tours and activities search for AI agents</title>
+<meta name="description" content="Self-hosted tours and activities search over the Amadeus API, sold to AI agents per query over x402. $0.003 in USDC on Solana or Base returns bookable activities in the same response. Fixture data when no Amadeus keys are set.">
+<link rel="canonical" href="https://nirholas.github.io/x402-activities/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="x402-activities">
+<meta property="og:title" content="x402-activities: pay-per-query tours and activities search for AI agents">
+<meta property="og:description" content="Self-hosted tours and activities search over the Amadeus API, sold to AI agents per query over x402. $0.003 in USDC on Solana or Base returns bookable activities in the same response. Fixture data when no Amadeus keys are set.">
+<meta property="og:url" content="https://nirholas.github.io/x402-activities/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="x402-activities: pay-per-query tours and activities search for AI agents">
+<meta name="twitter:description" content="Self-hosted tours and activities search over the Amadeus API, sold to AI agents per query over x402. $0.003 in USDC on Solana or Base returns bookable activities in the same response. Fixture data when no Amadeus keys are set.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "x402-activities",
+  "description": "Express and TypeScript server that sells tours and activities search to AI agents over the x402 protocol. One paid route, GET /search, costs $0.003 in USDC on Solana or Base. Backed by the Amadeus Tours and Activities API when keys are set, deterministic fixtures otherwise.",
+  "codeRepository": "https://github.com/nirholas/x402-activities",
+  "url": "https://nirholas.github.io/x402-activities/",
+  "programmingLanguage": "TypeScript",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "author": {
+    "@type": "Person",
+    "name": "nirholas",
+    "url": "https://github.com/nirholas"
+  }
+}
+</script>
 <style>
   :root {
     --accent: #0052ff;
@@ -61,7 +87,7 @@
   <header>
     <span class="badge">x402 · USDC on Base or Solana</span>
     <h1>x402-activities</h1>
-    <p class="tagline">Tours and activities search via Amadeus. An agent sends a coordinate, pays $0.003 in USDC, and gets bookable experiences back in the same response — names, prices, ratings, durations, booking links. No API key, no account, no subscription.</p>
+    <p class="tagline">Tours and activities search via Amadeus. An agent sends a coordinate, pays $0.003 in USDC on Solana or Base, and gets bookable experiences back in the same response: names, prices, ratings, durations, booking links. Live data needs Amadeus keys; without them responses are labelled fixtures. No API key or account is needed to buy.</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/nirholas/x402-activities">GitHub</a>
       <a class="btn btn-ghost" href="tutorial.md">Tutorial</a>
@@ -89,17 +115,17 @@ npm run dev</code></pre>
 
   <section>
     <h2>Two rails, one price</h2>
-    <p>The 402 challenge advertises both. Your client picks whichever it can sign.</p>
+    <p>The 402 challenge advertises both. Your client picks whichever it can sign. The default facilitator (x402.org) settles only <code>base-sepolia</code> and <code>solana-devnet</code>, so set <code>SOLANA_NETWORK=devnet</code> to test the Solana rail.</p>
     <div class="rails">
+      <div class="rail">
+        <h3>USDC on Solana</h3>
+        <div>network <code>solana</code> · <code>solana-devnet</code> when <code>SOLANA_NETWORK=devnet</code></div>
+        <div class="addr">WwwuGbqHrwF5RG89KhUbmRWEvjnRH9k5kVM5p7T3WwW</div>
+      </div>
       <div class="rail">
         <h3>USDC on Base</h3>
         <div>network <code>base-sepolia</code> · <code>base</code> on mainnet</div>
         <div class="addr">0x40252CFDF8B20Ed757D61ff157719F33Ec332402</div>
-      </div>
-      <div class="rail">
-        <h3>USDC on Solana</h3>
-        <div>network <code>solana</code> · <code>solana-devnet</code> on devnet</div>
-        <div class="addr">WwwuGbqHrwF5RG89KhUbmRWEvjnRH9k5kVM5p7T3WwW</div>
       </div>
     </div>
   </section>
@@ -156,9 +182,9 @@ const artifact = await res.json(); // purchased artifact, in-response</code></pr
     <ul class="links">
       <li><a href="https://github.com/nirholas/x402-activities">Source on GitHub</a></li>
       <li><a href="tutorial.md">Full tutorial</a> · <a href="api.md">API reference</a> · <a href="agents.md">For AI agents</a></li>
-      <li><a href="https://github.com/nirholas/x402-activities/blob/main/skill.md">skill.md</a> — the agent-facing skill file</li>
-      <li><a href="https://github.com/nirholas/x402-activities/blob/main/public/.well-known/x402">/.well-known/x402</a> — discovery manifest (also served live by the app)</li>
-      <li><a href="https://github.com/nirholas/x402-activities/blob/main/openapi.json">openapi.json</a> — OpenAPI 3.1</li>
+      <li><a href="https://github.com/nirholas/x402-activities/blob/main/skill.md">skill.md</a>: the agent-facing skill file</li>
+      <li><a href="https://github.com/nirholas/x402-activities/blob/main/public/.well-known/x402">/.well-known/x402</a>: discovery manifest (also served live by the app)</li>
+      <li><a href="https://github.com/nirholas/x402-activities/blob/main/openapi.json">openapi.json</a>: OpenAPI 3.1</li>
       <li><a href="https://x402.org">x402 protocol</a> · <a href="https://x402scan.com">x402scan</a></li>
     </ul>
   </section>
