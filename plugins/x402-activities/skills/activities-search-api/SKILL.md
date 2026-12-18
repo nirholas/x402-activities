@@ -52,17 +52,21 @@ rejected.
 curl -i "http://localhost:4021/search?lat=41.3851&lon=2.1734&radius=2"   # 402 with accepts[]
 ```
 
-Then pay and retry (see below). The same URL with a valid `X-PAYMENT` returns
+Then pay and retry (see below). The same URL with a valid `PAYMENT-SIGNATURE` returns
 the activities list.
 
 ## Paying (x402)
 
-Paid routes follow the x402 protocol. An unpaid call returns HTTP 402 with an
-`accepts` array listing USDC on Base and USDC on Solana. Sign for one rail,
-retry with the base64 payload in the `X-PAYMENT` header, and the 200 body
-carries the result; the settlement receipt is in the `X-PAYMENT-RESPONSE`
-header. Clients: `x402-fetch` (EVM), `@three-ws/x402-payment-modal` (browser,
-both rails), or any x402 client. The rail networks are chosen by `NETWORK`
-(EVM, `base-sepolia` by default) and `SOLANA_NETWORK` in `.env`; see
-`.env.example`. Settlement moves real USDC on the chosen network: show the user
-the recipient, amount and network and get an explicit yes before every paid call.
+Paid routes follow the x402 v2 protocol. An unpaid call returns HTTP 402 with
+the challenge in the `PAYMENT-REQUIRED` header (base64) and the JSON body; its
+`accepts` array lists USDC on Base and USDC on Solana (CAIP-2 network ids). Sign
+for one rail, retry with the base64 payload in the `PAYMENT-SIGNATURE` header,
+and the 200 body carries the result; the settlement receipt is in the
+`PAYMENT-RESPONSE` header. A 4xx/5xx answer is not charged. Clients:
+`@x402/fetch` with `@x402/evm` or `@x402/svm`, `@three-ws/x402-payment-modal`
+(browser, both rails), or any x402 v2 client. The rail networks are chosen by
+`NETWORK` (EVM, `base-sepolia` (Base Sepolia) by default; Solana follows it to
+Devnet unless `SOLANA_NETWORK` is set) in `.env`; see `.env.example`.
+Settlement moves USDC on the chosen network (real USDC on mainnet): show the
+user the recipient, amount and network and get an explicit yes before every
+paid call.

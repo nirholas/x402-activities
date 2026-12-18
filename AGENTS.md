@@ -14,9 +14,9 @@ An Express and TypeScript server that sells tours and activities search to AI ag
 ## Repository layout
 
 - `src/server.ts`: Express app, route table, `GET /` content negotiation, input validation.
-- `src/payments.ts`: dual-rail x402 paywall (builds the 402 `accepts` for Solana and Base, verifies and settles through one facilitator).
+- `src/payments.ts`: dual-rail x402 v2 paywall (builds the 402 challenge for Solana and Base, verifies the payment, runs the route, and settles through one facilitator only if the route answered below 400). `src/x402.ts` is the shared protocol layer (headers, CAIP-2 networks, facilitator client) on the official `@x402/*` packages.
 - `src/service.ts`: Amadeus adapter and fixture generator.
-- `src/schemas.ts`: route schemas published in the 402 challenge, generated from `openapi.json`.
+- `src/schemas.ts`: route schemas published in the 402 challenge as the x402 v2 Bazaar extension, generated from `openapi.json`.
 - `public/`: files the app serves (`index.html`, `openapi.json`, `.well-known/x402`). `docs/` is the GitHub Pages site and is a different set of files.
 - `examples/`: agent client, curl walkthrough, MCP tool example.
 - `plugins/x402-activities/`: Claude Code plugin with an API usage skill.
@@ -42,7 +42,8 @@ There is no test suite in this repository. Run `npm run typecheck` before you co
 
 ## Facts to keep true
 
-- The default facilitator `https://x402.org/facilitator` lists only `base-sepolia` and `solana-devnet` in its `/supported` response, while the default Solana network is mainnet `solana`. Do not document the Solana rail as settling on the defaults.
+- Both rails default to testnets: Base Sepolia, and Solana Devnet, which follows `NETWORK` unless `SOLANA_NETWORK` is set. One facilitator settles both: `https://x402.org/facilitator` on testnets (it settles only Base Sepolia and Solana Devnet), `https://facilitator.payai.network` on mainnet.
+- The paywall settles only after the route answers below 400, so 400 and 502 responses are not charged. Keep the docs saying so.
 - `llms-full.txt` is the README up to the `three.ws:growth` marker. Regenerate it when the README changes.
 
 ## Conventions
